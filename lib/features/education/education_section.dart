@@ -16,7 +16,7 @@ class EducationSection extends StatelessWidget {
     final p = context.palette;
     final desktop = Responsive.isDesktop(context);
 
-    final degreeCard = InfoCard(
+    const degreeCard = InfoCard(
       icon: Icons.school_outlined,
       title: EducationData.degree,
       subtitle: EducationData.university,

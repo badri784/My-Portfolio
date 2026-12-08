@@ -29,9 +29,9 @@ class ContactSection extends StatelessWidget {
         child: SectionContainer(
           child: Reveal(
             child: desktop
-                ? Row(
+                ? const Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Expanded(flex: 5, child: _ContactInfo()),
                       SizedBox(width: 56),
                       Expanded(flex: 6, child: ContactForm()),

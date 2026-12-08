@@ -9,7 +9,7 @@ import '../../core/widgets/app_button.dart';
 import '../../core/widgets/reveal.dart';
 import '../../core/widgets/section_container.dart';
 import '../../core/widgets/theme_switch.dart';
-import 'widgets/code_card.dart';
+import 'widgets/profile_photo_card.dart';
 import 'widgets/stats_row.dart';
 
 class HeroSection extends StatelessWidget {
@@ -20,7 +20,7 @@ class HeroSection extends StatelessWidget {
     final desktop = Responsive.isDesktop(context);
 
     final intro = _Intro();
-    const visual = CodeCard();
+    const visual = ProfilePhotoCard();
 
     return SectionContainer(
       verticalPadding: 72,

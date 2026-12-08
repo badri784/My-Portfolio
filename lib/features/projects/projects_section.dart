@@ -16,7 +16,7 @@ class ProjectsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final columns = Responsive.isMobile(context) ? 1 : 2;
-    final projects = ProjectsData.all;
+    const projects = ProjectsData.all;
 
     final rows = <Widget>[];
     for (var i = 0; i < projects.length; i += columns) {

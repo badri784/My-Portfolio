@@ -16,7 +16,7 @@ Personal developer portfolio built with **Flutter Web**, showcasing my mobile de
 - **Dynamic Light & Dark Themes** — Instant theme switching managed with `ThemeCubit` and a custom color palette (`AppPalette` & `AppTheme`).
 - **Smooth Section Navigation & Reveal Animations** — Scroll-to-section navigation (`section_keys.dart`) paired with viewport-triggered reveal animations using `visibility_detector`.
 - **Modular Portfolio Sections**:
-  - **Hero** — Introduction, key stats row, and styled developer code card.
+  - **Hero** — Introduction, key stats row, and framed developer portrait card.
   - **Projects** — Showcases featured apps (*Mo'men*, *Pray in Time*, *ChefMate*, *Rick & Morty Explorer*, *Expenses Tracker*) with tech stacks and highlights.
   - **Skills** — Categorized technical skill groups.
   - **Education** — Academic background and credentials.
@@ -60,7 +60,7 @@ lib/
 │   └── widgets/                    # Shared UI components (AppButton, Reveal, TagChip, ThemeSwitch, ...)
 └── features/
     ├── home/                       # Main scaffold, NavBar & AppFooter
-    ├── hero/                       # Hero section, StatsRow & CodeCard
+    ├── hero/                       # Hero section, StatsRow & ProfilePhotoCard
     ├── projects/                   # ProjectModel, ProjectsData & ProjectCard
     ├── skills/                     # SkillsData & SkillGroupCard
     ├── education/                  # EducationData & InfoCard
