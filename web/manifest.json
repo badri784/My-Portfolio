@@ -1,11 +1,11 @@
 {
-    "name": "my_port",
-    "short_name": "my_port",
+    "name": "Ahmed Elbadri — Flutter Developer",
+    "short_name": "Ahmed Elbadri",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FAFAF8",
+    "theme_color": "#111111",
+    "description": "Personal portfolio of Ahmed Salah Elbadri — Flutter Developer.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
