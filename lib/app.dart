@@ -1,3 +1,4 @@
+import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/constants/app_info.dart';
@@ -12,14 +13,14 @@ class PortfolioApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => ThemeCubit(),
-      child: BlocBuilder<ThemeCubit, ThemeMode>(
-        builder: (context, mode) {
+      child: ThemeProvider(
+        initTheme: AppTheme.light(),
+        duration: const Duration(milliseconds: 500),
+        builder: (context, myTheme) {
           return MaterialApp(
             title: '${AppInfo.name} — ${AppInfo.role}',
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light(),
-            darkTheme: AppTheme.dark(),
-            themeMode: mode,
+            theme: myTheme,
             home: const HomePage(),
           );
         },
