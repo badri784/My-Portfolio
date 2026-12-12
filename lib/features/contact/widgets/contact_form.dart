@@ -1,3 +1,4 @@
+import 'package:ahmed_portfolio/features/contact/widgets/foucs_chip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -42,7 +43,8 @@ class _ContactFormState extends State<ContactForm> {
     sendMail(
       to: AppInfo.email,
       subject: '[$focus] Inquiry from ${_name.text.trim()}',
-      body: '${_brief.text.trim()}\n\n— ${_name.text.trim()} (${_email.text.trim()})',
+      body:
+          '${_brief.text.trim()}\n\n— ${_name.text.trim()} (${_email.text.trim()})',
     );
   }
 
@@ -53,7 +55,8 @@ class _ContactFormState extends State<ContactForm> {
         );
     return InputDecoration(
       hintText: hint,
-      hintStyle: TextStyle(color: p.textMuted.withValues(alpha: 0.7), fontSize: 14),
+      hintStyle:
+          TextStyle(color: p.textMuted.withValues(alpha: 0.7), fontSize: 14),
       filled: true,
       fillColor: p.background,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
@@ -67,7 +70,8 @@ class _ContactFormState extends State<ContactForm> {
   Widget _label(AppPalette p, String text) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: Text(text,
-            style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
+            style:
+                const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
       );
 
   @override
@@ -93,7 +97,7 @@ class _ContactFormState extends State<ContactForm> {
                   _label(p, 'Your Name'),
                   TextFormField(
                     controller: _name,
-                    decoration: _decoration(p, 'e.g. Sara Ali'),
+                    decoration: _decoration(p, 'Ahmed Elbadri'),
                     validator: (v) =>
                         (v == null || v.trim().isEmpty) ? 'Required' : null,
                   ),
@@ -106,7 +110,7 @@ class _ContactFormState extends State<ContactForm> {
                   TextFormField(
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: _decoration(p, 'sara@company.com'),
+                    decoration: _decoration(p, 'Ahmed_G63@company.com'),
                     validator: (v) => (v == null || !v.contains('@'))
                         ? 'Enter a valid email'
                         : null,
@@ -139,10 +143,11 @@ class _ContactFormState extends State<ContactForm> {
                   runSpacing: 8,
                   children: [
                     for (final f in _focuses)
-                      _FocusChip(
+                      FocusChip(
                         label: f,
                         selected: state.focus == f,
-                        onTap: () => context.read<ContactCubit>().selectFocus(f),
+                        onTap: () =>
+                            context.read<ContactCubit>().selectFocus(f),
                       ),
                   ],
                 );
@@ -183,44 +188,6 @@ class _ContactFormState extends State<ContactForm> {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _FocusChip extends StatelessWidget {
-  const _FocusChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: selected ? p.inverse : p.background,
-          border: Border.all(color: selected ? p.inverse : p.border),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: selected ? p.onInverse : p.text,
-            fontSize: 13,
-            fontWeight: FontWeight.w500,
-          ),
         ),
       ),
     );

@@ -11,9 +11,11 @@ dependencies:
     sdk: flutter
   animated_theme_switcher: ^2.0.10
   flutter_bloc: ^8.1.6
+  font_awesome_flutter: ^11.0.0
   google_fonts: ^6.2.1
   url_launcher: ^6.3.0
   visibility_detector: ^0.4.0+2
+  gap: ^3.1.0
 
 dev_dependencies:
   flutter_test:

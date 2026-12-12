@@ -68,7 +68,7 @@ class _ContactInfo extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          "Let's build something lasting.",
+          'Get in touch.',
           style: TextStyle(
             fontSize: mobile ? 32 : 44,
             fontWeight: FontWeight.w800,
@@ -83,7 +83,8 @@ class _ContactInfo extends StatelessWidget {
           style: TextStyle(color: p.textMuted, fontSize: 16, height: 1.65),
         ),
         const SizedBox(height: 28),
-        Text('Direct Email', style: TextStyle(color: p.textMuted, fontSize: 12.5)),
+        Text('Direct Email',
+            style: TextStyle(color: p.textMuted, fontSize: 12.5)),
         const SizedBox(height: 8),
         Wrap(
           spacing: 12,
@@ -103,7 +104,9 @@ class _ContactInfo extends StatelessWidget {
                 return OutlinedButton.icon(
                   onPressed: () => context.read<ContactCubit>().copyEmail(),
                   icon: Icon(
-                    state.emailCopied ? Icons.check_rounded : Icons.copy_rounded,
+                    state.emailCopied
+                        ? Icons.check_rounded
+                        : Icons.copy_rounded,
                     size: 15,
                   ),
                   label: Text(state.emailCopied ? 'Copied' : 'Copy Email'),
