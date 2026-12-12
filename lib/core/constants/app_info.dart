@@ -15,12 +15,10 @@ class AppInfo {
   static const github = 'https://github.com/badri784';
   static const linkedin = 'https://www.linkedin.com/in/ahmed-salah-G63/';
   static const profileImage = 'assets/image/ahmed_salah.jpg';
-
   static const summary =
       'I build scalable cross-platform mobile apps with Flutter, Clean '
       'Architecture and Bloc / Riverpod — from REST integration and '
       'pagination to offline handling and performance tuning.';
-
   static const footerTagline =
       'Building robust cross-platform mobile apps with a focus on quality, '
       'clean architecture, and performance.';

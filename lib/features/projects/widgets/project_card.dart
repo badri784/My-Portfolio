@@ -1,5 +1,7 @@
 import 'package:ahmed_portfolio/core/utils/url_helper.dart';
+import 'package:ahmed_portfolio/features/home/widgets/spcial_icon_media.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/tag_chip.dart';
@@ -67,15 +69,13 @@ class _ProjectCardState extends State<ProjectCard> {
                       )
                     : const SizedBox.shrink(),
                 project.githubUrl != null
-                    ? IconButton(
-                        icon: const Icon(
-                          Icons.link,
-                        ),
-                        onPressed: () {
+                    ? SocialIconButton(
+                        icon: FontAwesomeIcons.github,
+                        tooltip: 'GitHub',
+                        onTap: () {
                           openUrl(project.githubUrl!);
-                        },
-                      )
-                    : const SizedBox.shrink(),
+                        })
+                    : const SizedBox.shrink()
               ],
             ),
             const SizedBox(height: 20),

@@ -1,3 +1,4 @@
+import 'package:ahmed_portfolio/features/home/widgets/spcial_icon_media.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
@@ -34,9 +35,9 @@ class AppFooter extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       _BrandBlock(centered: true),
-                      SizedBox(height: 24),
+                      Gap(24),
                       _SocialRow(),
-                      SizedBox(height: 24),
+                      Gap(24),
                       _CopyrightBlock(centered: true),
                     ],
                   )
@@ -125,84 +126,27 @@ class _SocialRow extends StatelessWidget {
       runSpacing: 12,
       alignment: WrapAlignment.center,
       children: [
-        _SocialIconButton(
+        SocialIconButton(
           icon: FontAwesomeIcons.github,
           tooltip: 'GitHub',
           onTap: () => openUrl(AppInfo.github),
         ),
-        _SocialIconButton(
+        SocialIconButton(
           icon: FontAwesomeIcons.linkedin,
           tooltip: 'LinkedIn',
           onTap: () => openUrl(AppInfo.linkedin),
         ),
-        _SocialIconButton(
+        SocialIconButton(
           icon: FontAwesomeIcons.envelope,
           tooltip: 'Email',
           onTap: () => openUrl('mailto:${AppInfo.email}'),
         ),
-        _SocialIconButton(
+        SocialIconButton(
           icon: FontAwesomeIcons.whatsapp,
           tooltip: 'WhatsApp',
           onTap: () => openUrl(AppInfo.whatsapp),
         ),
       ],
-    );
-  }
-}
-
-class _SocialIconButton extends StatefulWidget {
-  const _SocialIconButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onTap,
-  });
-
-  final FaIconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-
-  @override
-  State<_SocialIconButton> createState() => _SocialIconButtonState();
-}
-
-class _SocialIconButtonState extends State<_SocialIconButton> {
-  bool _hover = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-
-    return Tooltip(
-      message: widget.tooltip,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _hover = true),
-        onExit: (_) => setState(() => _hover = false),
-        child: GestureDetector(
-          onTap: widget.onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOut,
-            transform: Matrix4.translationValues(0, _hover ? -3 : 0, 0),
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              color: _hover
-                  ? p.primary.withValues(alpha: 0.12)
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: _hover ? p.primary : p.border),
-            ),
-            child: Center(
-              child: FaIcon(
-                widget.icon,
-                size: 17,
-                color: _hover ? p.primary : p.text,
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
