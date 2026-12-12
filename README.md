@@ -13,7 +13,7 @@ Personal developer portfolio built with **Flutter Web**, showcasing my mobile de
 ## Features
 
 - **Responsive Layout** — Adapts seamlessly across desktop, tablet, and mobile viewports (`lib/core/utils/responsive.dart`).
-- **Dynamic Light & Dark Themes** — Instant theme switching managed with `ThemeCubit` and a custom color palette (`AppPalette` & `AppTheme`).
+- **Dynamic Light & Dark Themes** — Circular reveal theme transition via `animated_theme_switcher` + `ThemeCubit` and a custom color palette (`AppPalette` & `AppTheme`).
 - **Smooth Section Navigation & Reveal Animations** — Scroll-to-section navigation (`section_keys.dart`) paired with viewport-triggered reveal animations using `visibility_detector`.
 - **Modular Portfolio Sections**:
   - **Hero** — Introduction, key stats row, and framed developer portrait card.
@@ -21,6 +21,7 @@ Personal developer portfolio built with **Flutter Web**, showcasing my mobile de
   - **Skills** — Categorized technical skill groups.
   - **Education** — Academic background and credentials.
   - **Contact** — Zero-backend inquiry form with project focus chips, pre-filled `mailto:` launch, and one-click email copy to clipboard (`ContactCubit`).
+  - **Footer & Back-to-Top** — 3-column responsive footer with brand tagline, social links (GitHub, LinkedIn, Email, WhatsApp), copyright, and a floating `ScrollToTopButton`.
 
 ---
 
@@ -31,6 +32,8 @@ Personal developer portfolio built with **Flutter Web**, showcasing my mobile de
 | **Framework** | Flutter (Web) | Cross-platform UI toolkit |
 | **Language** | Dart (`>=3.3.0 <4.0.0`) | Application logic |
 | **State Management** | `flutter_bloc` (`^8.1.6`) | `ThemeCubit` & `ContactCubit` |
+| **Theme Transition** | `animated_theme_switcher` (`^2.0.10`) | Circular reveal theme transition |
+| **Icons** | `font_awesome_flutter` (`^11.0.0`) | Brand icons (GitHub, LinkedIn, Email, WhatsApp) |
 | **Typography** | `google_fonts` (`^6.2.1`) | Custom font styling |
 | **External Links** | `url_launcher` (`^6.3.0`) | Opening GitHub, LinkedIn, and `mailto:` links |
 | **Scroll Detection** | `visibility_detector` (`^0.4.0+2`) | Viewport-based reveal animations |
@@ -59,12 +62,12 @@ lib/
 │   │   └── url_helper.dart         # External URL & mailto launcher
 │   └── widgets/                    # Shared UI components (AppButton, Reveal, TagChip, ThemeSwitch, ...)
 └── features/
-    ├── home/                       # Main scaffold, NavBar & AppFooter
+    ├── home/                       # Main scaffold, NavBar, AppFooter, SocialIconButton & ScrollToTopButton
     ├── hero/                       # Hero section, StatsRow & ProfilePhotoCard
     ├── projects/                   # ProjectModel, ProjectsData & ProjectCard
     ├── skills/                     # SkillsData & SkillGroupCard
     ├── education/                  # EducationData & InfoCard
-    └── contact/                    # ContactCubit, ContactState & ContactForm
+    └── contact/                    # ContactCubit, ContactState, ContactForm & FocusChip
 ```
 
 ---

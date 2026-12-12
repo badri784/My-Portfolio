@@ -58,49 +58,55 @@ class ProfilePhotoCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   border: Border(top: BorderSide(color: p.border)),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppInfo.shortName,
-                          style: TextStyle(
-                            color: p.text,
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w600,
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 12,
+                    runSpacing: 8,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            AppInfo.shortName,
+                            style: TextStyle(
+                              color: p.text,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          AppInfo.role,
-                          style: TextStyle(
+                          const SizedBox(height: 2),
+                          Text(
+                            AppInfo.role,
+                            style: TextStyle(
+                              color: p.textMuted,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 14,
                             color: p.textMuted,
-                            fontSize: 12,
                           ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.location_on_outlined,
-                          size: 14,
-                          color: p.textMuted,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          AppInfo.location,
-                          style: TextStyle(
-                            color: p.textMuted,
-                            fontSize: 12,
+                          const SizedBox(width: 4),
+                          Text(
+                            AppInfo.location,
+                            style: TextStyle(
+                              color: p.textMuted,
+                              fontSize: 12,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

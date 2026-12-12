@@ -1,30 +1,28 @@
-// // This is a basic Flutter widget test.
-// //
-// // To perform an interaction with a widget in your test, use the WidgetTester
-// // utility in the flutter_test package. For example, you can send tap and scroll
-// // gestures. You can also use WidgetTester to find child widgets in the widget
-// // tree, read text, and verify that the values of widget properties are correct.
+import 'package:ahmed_portfolio/app.dart';
+import 'package:ahmed_portfolio/core/constants/app_info.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
-// import 'package:flutter_test/flutter_test.dart';
-// import 'package:material_ui/material_ui.dart';
+void main() {
+  setUpAll(() {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    VisibilityDetectorController.instance.updateInterval = Duration.zero;
+  });
 
-// import 'package:my_port/main.dart';
+  testWidgets('PortfolioApp renders key sections cleanly', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-// void main() {
-//   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-//     // Build our app and trigger a frame.
-//     await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
 
-//     // Verify that our counter starts at 0.
-//     expect(find.text('0'), findsOneWidget);
-//     expect(find.text('1'), findsNothing);
-
-//     // Tap the '+' icon and trigger a frame.
-//     await tester.tap(find.byIcon(Icons.add));
-//     await tester.pump();
-
-//     // Verify that our counter has incremented.
-//     expect(find.text('0'), findsNothing);
-//     expect(find.text('1'), findsOneWidget);
-//   });
-// }
+    expect(find.text(AppInfo.shortName), findsWidgets);
+    expect(find.text('Explore Projects'), findsOneWidget);
+    expect(find.text('Hire Me'), findsOneWidget);
+  });
+}

@@ -1,4 +1,4 @@
-import 'package:ahmed_portfolio/features/contact/widgets/foucs_chip.dart';
+import 'package:ahmed_portfolio/features/contact/widgets/focus_chip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
