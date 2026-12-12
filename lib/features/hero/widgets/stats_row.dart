@@ -7,10 +7,10 @@ class StatsRow extends StatelessWidget {
   const StatsRow({super.key});
 
   static const _stats = [
-    _Stat('5', 'Apps Built', 'Cross-platform Flutter apps'),
+    _Stat('5+', 'Apps Built', 'Cross-platform Flutter apps'),
     _Stat('2', 'State Managers', 'Bloc (Cubit) & Riverpod'),
-    _Stat('AR / EN', 'Bilingual', 'Arabic native, English good'),
-    _Stat('2026', 'Graduate', 'New Cairo University'),
+    _Stat('AR / EN', 'Bilingual', 'Arabic, English'),
+    _Stat('2026', 'Graduate', 'New Cairo Technology University'),
   ];
 
   @override

@@ -1,3 +1,4 @@
+import 'package:ahmed_portfolio/core/utils/url_helper.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_palette.dart';
@@ -45,14 +46,37 @@ class _ProjectCardState extends State<ProjectCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: p.inverse,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(project.icon, color: p.onInverse, size: 22),
+            Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: p.inverse,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(project.icon, color: p.onInverse, size: 22),
+                ),
+                const Spacer(),
+                project.downloadUrl != null
+                    ? IconButton(
+                        icon: const Icon(Icons.get_app_sharp),
+                        onPressed: () {
+                          openUrl(project.downloadUrl!);
+                        },
+                      )
+                    : const SizedBox.shrink(),
+                project.githubUrl != null
+                    ? IconButton(
+                        icon: const Icon(
+                          Icons.link,
+                        ),
+                        onPressed: () {
+                          openUrl(project.githubUrl!);
+                        },
+                      )
+                    : const SizedBox.shrink(),
+              ],
             ),
             const SizedBox(height: 20),
             Text(
